@@ -5,20 +5,20 @@
   --color-primary: #a43d00;
   --color-secondary: #9b4500;
   --color-tertiary: #5f5e5b;
-  --color-background: #fcf9f8;
-  --color-surface: #fcf9f8;
-  --color-surface-bright: #fcf9f8;
-  --color-surface-dim: #dcd9d9;
+  --color-background: #EBE5DB;
+  --color-surface: #EBE5DB;
+  --color-surface-bright: #F4EFEB;
+  --color-surface-dim: #D1C9BE;
   --color-surface-variant: #e5e2e1;
-  --color-surface-container: #f0edec;
-  --color-surface-container-low: #f6f3f2;
-  --color-surface-container-high: #ebe7e7;
-  --color-surface-container-highest: #e5e2e1;
-  --color-surface-container-lowest: #ffffff;
+  --color-surface-container: #E2DBD0;
+  --color-surface-container-low: #E8E1D7;
+  --color-surface-container-high: #D9D2C6;
+  --color-surface-container-highest: #D1C9BE;
+  --color-surface-container-lowest: #F4EFEB;
   --color-surface-tint: #a43d00;
-  --color-on-surface: #1c1b1b;
+  --color-on-surface: #2A2723;
   --color-on-surface-variant: #5a4137;
-  --color-on-background: #1c1b1b;
+  --color-on-background: #2A2723;
   --color-on-primary: #ffffff;
   --color-on-secondary: #ffffff;
   --color-on-tertiary: #ffffff;
@@ -122,8 +122,8 @@
 }
 
 body {
-  background-color: #fcf9f8;
-  color: #1c1b1b;
+  background-color: #EBE5DB;
+  color: #2A2723;
   font-family: var(--font-hanken);
   overflow-x: hidden;
 }
@@ -146,27 +146,37 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ---- Glass Cards ---- */
+/* ---- Glass Cards & Textures ---- */
 .glass-card {
-  background: rgba(252, 249, 248, 0.6);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
 }
 
 .glass-panel {
-  background: rgba(252, 249, 248, 0.85);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
 }
 
 .glass-card-dark {
-  background: rgba(250, 247, 242, 0.8);
+  background: rgba(42, 39, 35, 0.8);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid #D9D1C7;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ---- Global Button Animations ---- */
+button, .btn-animated {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+button:active:not(:disabled), .btn-animated:active:not(:disabled) {
+  transform: scale(0.95) !important;
 }
 
 /* ---- Cinematic Shadow ---- */

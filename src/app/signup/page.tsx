@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 export default function SignUpPage() {
   const router = useRouter();
   const [showPw, setShowPw] = useState(false);
-  const [role, setRole] = useState<"student" | "organizer">("student");
+  const [role, setRole] = useState<"user" | "organizer">("user");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -42,7 +42,7 @@ export default function SignUpPage() {
             className="font-headline-md text-primary tracking-tighter hover:opacity-80 transition-opacity"
             style={{ fontFamily: "Playfair Display, serif" }}
           >
-            CampusX
+            QYU
           </Link>
         </div>
       </nav>
@@ -59,13 +59,13 @@ export default function SignUpPage() {
       >
         <div className="text-center mb-8">
           <Link href="/" className="inline-block font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tighter mb-4" style={{ fontFamily: "Playfair Display, serif" }}>
-            CampusX
+            QYU
           </Link>
           <h2 className="font-display-lg-mobile text-display-lg-mobile text-on-surface mb-2" style={{ fontFamily: "Playfair Display, serif" }}>
             Create Account
           </h2>
           <p className="font-body-md text-body-md text-on-surface-variant" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-            Join the editorial college experience.
+            Join the editorial premium experience.
           </p>
         </div>
 
@@ -78,7 +78,7 @@ export default function SignUpPage() {
 
           {/* Role Toggle */}
           <div className="flex gap-2 mb-8 bg-surface-container p-1 rounded-lg">
-            {(["student", "organizer"] as const).map((r) => (
+            {(["user", "organizer"] as const).map((r) => (
               <button
                 key={r}
                 type="button"
@@ -90,7 +90,7 @@ export default function SignUpPage() {
                 }`}
                 style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
               >
-                {r === "student" ? "Student" : "Organizer"}
+                {r === "user" ? "user" : "Organizer"}
               </button>
             ))}
           </div>
@@ -119,7 +119,7 @@ export default function SignUpPage() {
               <input
                 className="w-full bg-transparent border-0 border-b border-[#D9D1C7] focus:border-primary focus:ring-0 px-0 py-3 font-body-lg text-body-lg text-on-surface placeholder-on-surface-variant/50 transition-colors duration-300 outline-none"
                 type="email"
-                placeholder="you@university.edu"
+                placeholder="you@company.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required

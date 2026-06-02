@@ -37,7 +37,7 @@ const initialNotifications: NotificationItem[] = [
     id: "2",
     type: "Account",
     unread: false,
-    title: "CampusX Premium Activated",
+    title: "QYU Premium Activated",
     time: "Yesterday",
     description: "Your account has been upgraded to the Premium tier. You now have access to advanced analytics and priority editorial placement for your events.",
     icon: "workspace_premium",
@@ -272,7 +272,7 @@ export default function NotificationsPage() {
                   <span className="material-symbols-outlined text-[64px] text-outline-variant/60 mb-6">notifications_paused</span>
                   <h3 className="font-headline-lg text-headline-lg text-on-surface mb-2" style={{ fontFamily: "Playfair Display, serif" }}>All Caught Up</h3>
                   <p className="font-body-lg text-body-lg text-on-surface-variant max-w-md" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-                    You have no notifications in {activeTab === "All" ? "your inbox" : `the "${activeTab}" category`}. Take a moment to relax or explore upcoming campus events.
+                    You have no notifications in {activeTab === "All" ? "your inbox" : `the "${activeTab}" category`}. Take a moment to relax or explore upcoming venue events.
                   </p>
                 </motion.div>
               )}

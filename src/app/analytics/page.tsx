@@ -118,7 +118,7 @@ export default function AnalyticsPage() {
         {/* Footer */}
         <footer className="w-full py-16 px-6 bg-surface-container-low border-t border-outline-variant">
           <div className="max-w-[1280px] mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
-            <span className="font-headline-md text-headline-md text-primary" style={{ fontFamily: "Playfair Display, serif" }}>CampusX</span>
+            <span className="font-headline-md text-headline-md text-primary" style={{ fontFamily: "Playfair Display, serif" }}>QYU</span>
             <ul className="flex flex-wrap justify-center gap-6">
               {["Privacy Policy", "Terms of Service", "Contact", "Press Kit"].map((l) => (
                 <li key={l}>
@@ -126,7 +126,7 @@ export default function AnalyticsPage() {
                 </li>
               ))}
             </ul>
-            <span className="font-caption text-caption text-on-surface-variant opacity-70">© 2026 CampusX Editorial. All Rights Reserved.</span>
+            <span className="font-caption text-caption text-on-surface-variant opacity-70">© 2026 QYU Editorial. All Rights Reserved.</span>
           </div>
         </footer>
       </main>

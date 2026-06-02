@@ -15,7 +15,7 @@ export default function TicketsPage() {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      const storedStr = localStorage.getItem("campusx-booked-tickets");
+      const storedStr = localStorage.getItem("QYU-booked-tickets");
       if (storedStr) {
         try {
           const booked = JSON.parse(storedStr);
@@ -47,7 +47,7 @@ export default function TicketsPage() {
               My Tickets
             </h1>
             <p className="font-body-lg text-body-lg text-on-surface-variant max-w-xl" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-              Access your digital passes for upcoming campus experiences. Present these at the venue for entry.
+              Access your digital passes for upcoming venue experiences. Present these at the venue for entry.
             </p>
           </motion.div>
 

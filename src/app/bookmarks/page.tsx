@@ -15,7 +15,7 @@ export default function BookmarksPage() {
   const [activeBookmarks, setActiveBookmarks] = useState<Array<{ id: string; image: string; category: string; title: string; description: string }>>([]);
 
   const loadBookmarks = () => {
-    const saved = localStorage.getItem("campusx-bookmarks");
+    const saved = localStorage.getItem("QYU-bookmarks");
     let currentBookmarks: string[] = ["1", "2", "3", "5", "6"]; // Default bookmarked event IDs
     if (saved !== null) {
       try {
@@ -24,7 +24,7 @@ export default function BookmarksPage() {
         currentBookmarks = ["1", "2", "3", "5", "6"];
       }
     } else {
-      localStorage.setItem("campusx-bookmarks", JSON.stringify(currentBookmarks));
+      localStorage.setItem("QYU-bookmarks", JSON.stringify(currentBookmarks));
     }
 
     let customEvents: any[] = [];
@@ -72,7 +72,7 @@ export default function BookmarksPage() {
   }, []);
 
   const handleRemoveBookmark = (id: string) => {
-    const saved = localStorage.getItem("campusx-bookmarks");
+    const saved = localStorage.getItem("QYU-bookmarks");
     let currentBookmarks: string[] = ["1", "2", "3", "5", "6"];
     if (saved !== null) {
       try {
@@ -82,7 +82,7 @@ export default function BookmarksPage() {
       }
     }
     const updated = currentBookmarks.filter(item => item !== id);
-    localStorage.setItem("campusx-bookmarks", JSON.stringify(updated));
+    localStorage.setItem("QYU-bookmarks", JSON.stringify(updated));
     window.dispatchEvent(new Event("bookmarks-changed"));
   };
 

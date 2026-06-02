@@ -35,7 +35,7 @@ function ConfirmationContent() {
     // Save tickets
     if (evt || richEventDetailsMap["neon-nights"]) {
       const actualEvt = evt || richEventDetailsMap["neon-nights"];
-      const existingStr = localStorage.getItem("campusx-booked-tickets");
+      const existingStr = localStorage.getItem("QYU-booked-tickets");
       let bookedTickets = existingStr ? JSON.parse(existingStr) : [];
       
       // Calculate admit count
@@ -66,8 +66,8 @@ function ConfirmationContent() {
         image: actualEvt.image
       });
 
-      localStorage.setItem("campusx-booked-tickets", JSON.stringify(bookedTickets));
-      localStorage.setItem(`campusx-booked-${actualEvt.id || eventId}`, "true");
+      localStorage.setItem("QYU-booked-tickets", JSON.stringify(bookedTickets));
+      localStorage.setItem(`QYU-booked-${actualEvt.id || eventId}`, "true");
     }
   }, [eventId, passType, qty]);
 

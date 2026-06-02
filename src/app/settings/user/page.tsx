@@ -6,12 +6,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-export default function StudentSettingsPage() {
+export default function userSettingsPage() {
   const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const [activeTab, setActiveTab] = useState("Profile");
   const [userName, setUserName] = useState("Alex Johnson");
-  const [userEmail, setUserEmail] = useState("alex@university.edu");
+  const [userEmail, setUserEmail] = useState("alex@company.com");
 
   // Notifications states
   const [emailReminders, setEmailReminders] = useState(true);
@@ -60,7 +60,7 @@ export default function StudentSettingsPage() {
         <div className="max-w-[1280px] mx-auto px-[20px] md:px-[64px]">
           <motion.div className="mb-12" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
             <h1 className="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-3" style={{ fontFamily: "Playfair Display, serif" }}>
-              Student Settings
+              user Settings
             </h1>
             <p className="font-body-lg text-body-lg text-on-surface-variant" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
               Manage your profile, preferences, and account settings.
@@ -116,7 +116,7 @@ export default function StudentSettingsPage() {
                     <section className="space-y-8">
                       <div>
                         <h2 className="font-headline-md text-headline-md text-on-surface mb-2 pb-4 border-b border-outline-variant" style={{ fontFamily: "Playfair Display, serif" }}>Profile Information</h2>
-                        <p className="text-on-surface-variant text-sm" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>Update your student identity and display settings.</p>
+                        <p className="text-on-surface-variant text-sm" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>Update your user identity and display settings.</p>
                       </div>
 
                       <div className="flex items-center gap-6">
@@ -151,7 +151,7 @@ export default function StudentSettingsPage() {
                           />
                         </div>
                         <div>
-                          <label className="block font-label-md text-label-md text-on-surface-variant mb-1.5 uppercase tracking-widest text-[11px] font-bold">Student ID</label>
+                          <label className="block font-label-md text-label-md text-on-surface-variant mb-1.5 uppercase tracking-widest text-[11px] font-bold">user ID</label>
                           <input
                             type="text"
                             defaultValue="STU-2026-001"
@@ -249,13 +249,13 @@ export default function StudentSettingsPage() {
                     <section className="space-y-8">
                       <div>
                         <h2 className="font-headline-md text-headline-md text-on-surface mb-2 pb-4 border-b border-outline-variant" style={{ fontFamily: "Playfair Display, serif" }}>Privacy & Visibility</h2>
-                        <p className="text-on-surface-variant text-sm" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>Decide how your active events profile is displayed on campus.</p>
+                        <p className="text-on-surface-variant text-sm" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>Decide how your active events profile is displayed on venue.</p>
                       </div>
 
                       <div className="space-y-6 max-w-2xl bg-surface-container-low p-6 rounded-2xl border border-outline-variant/60" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
                         <div className="flex justify-between items-center py-2">
                           <div>
-                            <h3 className="font-bold text-on-surface text-[15px] mb-1">Public Student Profile</h3>
+                            <h3 className="font-bold text-on-surface text-[15px] mb-1">Public user Profile</h3>
                             <p className="text-on-surface-variant text-xs">Let other attendees view your bookmarked event counts.</p>
                           </div>
                           <button 
@@ -338,14 +338,14 @@ export default function StudentSettingsPage() {
                     <section className="space-y-8">
                       <div>
                         <h2 className="font-headline-md text-headline-md text-on-surface mb-2 pb-4 border-b border-outline-variant" style={{ fontFamily: "Playfair Display, serif" }}>Billing & Tickets Plan</h2>
-                        <p className="text-on-surface-variant text-sm" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>Review subscription tier and mock university payment methods.</p>
+                        <p className="text-on-surface-variant text-sm" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>Review subscription tier and mock organization payment methods.</p>
                       </div>
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mb-8" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
                         <div className="bg-surface-container-low p-6 rounded-2xl border border-outline-variant/60 flex flex-col justify-between">
                           <div>
                             <span className="px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-bold uppercase tracking-wider">Active Tier</span>
-                            <h3 className="font-headline-sm text-headline-sm text-on-surface mt-4 mb-1 font-bold" style={{ fontFamily: "Playfair Display, serif" }}>Free Student Hub</h3>
+                            <h3 className="font-headline-sm text-headline-sm text-on-surface mt-4 mb-1 font-bold" style={{ fontFamily: "Playfair Display, serif" }}>Free user Hub</h3>
                             <p className="text-on-surface-variant text-xs leading-relaxed">Book up to 5 masterclasses weekly for $0.00 admission fees.</p>
                           </div>
                           <button className="btn-shimmer text-white text-xs font-bold py-3.5 px-6 rounded-xl mt-6 active:scale-95 cursor-pointer shadow-md shadow-orange-500/10">Upgrade to Premium</button>
@@ -354,7 +354,7 @@ export default function StudentSettingsPage() {
                         <div className="bg-surface-container-low p-6 rounded-2xl border border-outline-variant/60 flex flex-col justify-between">
                           <div>
                             <span className="px-3 py-1 rounded-full bg-[#FF6A1A]/10 text-[#FF6A1A] border border-[#FF6A1A]/20 text-xs font-bold uppercase tracking-wider">Payment Method</span>
-                            <h3 className="font-headline-sm text-headline-sm text-on-surface mt-4 mb-1 font-bold" style={{ fontFamily: "Playfair Display, serif" }}>University Card</h3>
+                            <h3 className="font-headline-sm text-headline-sm text-on-surface mt-4 mb-1 font-bold" style={{ fontFamily: "Playfair Display, serif" }}>organization Card</h3>
                             <p className="text-on-surface-variant text-xs">Linked credit: •••• •••• •••• 4021 (Mastercard)</p>
                           </div>
                           <button className="border border-outline-variant hover:bg-surface-container-high text-on-surface text-xs font-bold py-3.5 px-6 rounded-xl mt-6 transition-all cursor-pointer">Update Card</button>
@@ -365,7 +365,7 @@ export default function StudentSettingsPage() {
                       <div className="space-y-6 max-w-3xl" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
                         <div>
                           <h3 className="font-headline-sm text-headline-sm text-on-surface mb-2 font-bold" style={{ fontFamily: "Playfair Display, serif" }}>Transaction History</h3>
-                          <p className="text-on-surface-variant text-sm">Receipts for your university masterclasses and cinematic ateliers.</p>
+                          <p className="text-on-surface-variant text-sm">Receipts for your organization masterclasses and cinematic ateliers.</p>
                         </div>
                         <div className="bg-surface-container-low rounded-2xl border border-outline-variant/60 overflow-hidden">
                           <div className="overflow-x-auto">

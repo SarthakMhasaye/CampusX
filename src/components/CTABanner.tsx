@@ -9,7 +9,7 @@ export default function CTABanner() {
       {/* Full background image */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://picsum.photos/seed/campusxCTA/1920/800"
+          src="https://picsum.photos/seed/QYUCTA/1920/800"
           alt=""
           className="w-full h-full object-cover"
         />
@@ -54,7 +54,7 @@ export default function CTABanner() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            Join thousands of students who have transformed their campus life. Book tickets to the most sought-after events before they sell out.
+            Join thousands of users who have transformed their venue life. Book tickets to the most sought-after events before they sell out.
           </motion.p>
 
           <motion.div
@@ -99,7 +99,7 @@ export default function CTABanner() {
               ))}
             </div>
             <p className="text-white/50 text-sm" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-              <span className="text-white font-semibold">2,400+</span> students joined this month
+              <span className="text-white font-semibold">2,400+</span> users joined this month
             </p>
           </motion.div>
         </div>

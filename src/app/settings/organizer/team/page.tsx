@@ -16,7 +16,7 @@ export default function TeamManagementPage() {
             <div>
               <h1 className="font-display-lg-mobile md:font-display-lg text-primary mb-4" style={{ fontFamily: "Playfair Display, serif" }}>Team Management</h1>
               <p className="font-body-lg text-on-surface-variant max-w-2xl" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-                Curate your elite event staff. Assign roles, manage permissions, and ensure flawless execution across all CampusX experiences.
+                Curate your elite event staff. Assign roles, manage permissions, and ensure flawless execution across all QYU experiences.
               </p>
             </div>
             <button className="self-start md:self-auto bg-primary text-on-primary px-6 py-3 font-label-md text-label-md rounded flex items-center gap-2 hover:bg-surface-tint transition-colors cursor-pointer">
@@ -65,7 +65,7 @@ export default function TeamManagementPage() {
                     <img alt="Sarah Jenkins" className="w-12 h-12 rounded-full object-cover border border-outline-variant" src="https://picsum.photos/seed/sarah/150/150" />
                     <div>
                       <p className="font-label-md text-label-md text-on-surface" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>Sarah Jenkins</p>
-                      <p className="font-caption text-caption text-on-surface-variant">sarah.j@campusx.com</p>
+                      <p className="font-caption text-caption text-on-surface-variant">sarah.j@QYU.com</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
@@ -79,7 +79,7 @@ export default function TeamManagementPage() {
                     <div className="w-12 h-12 rounded-full border border-outline-variant bg-surface-container flex items-center justify-center font-headline-md text-primary" style={{ fontFamily: "Playfair Display, serif" }}>MR</div>
                     <div>
                       <p className="font-label-md text-label-md text-on-surface" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>Marcus Reed</p>
-                      <p className="font-caption text-caption text-on-surface-variant">m.reed@campusx.com</p>
+                      <p className="font-caption text-caption text-on-surface-variant">m.reed@QYU.com</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
@@ -93,7 +93,7 @@ export default function TeamManagementPage() {
                     <img alt="David Chen" className="w-12 h-12 rounded-full object-cover border border-outline-variant" src="https://picsum.photos/seed/david/150/150" />
                     <div>
                       <p className="font-label-md text-label-md text-on-surface" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>David Chen</p>
-                      <p className="font-caption text-caption text-on-surface-variant">david.c@campusx.com</p>
+                      <p className="font-caption text-caption text-on-surface-variant">david.c@QYU.com</p>
                     </div>
                   </div>
                   <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">

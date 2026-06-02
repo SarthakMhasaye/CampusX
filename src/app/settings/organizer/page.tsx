@@ -5,8 +5,8 @@ import { motion } from "framer-motion";
 import OrganizerSidebar from "@/components/OrganizerSidebar";
 
 export default function OrganizerSettingsPage() {
-  const [orgName, setOrgName] = useState("Student Council");
-  const [orgEmail, setOrgEmail] = useState("council@university.edu");
+  const [orgName, setOrgName] = useState("user Council");
+  const [orgEmail, setOrgEmail] = useState("council@company.com");
 
   useEffect(() => {
     const savedName = localStorage.getItem("user-name");
@@ -60,7 +60,7 @@ export default function OrganizerSettingsPage() {
                   <label className="block font-label-md text-label-md text-on-surface-variant mb-2 uppercase tracking-widest">Website</label>
                   <input
                     type="text"
-                    defaultValue="https://council.university.edu"
+                    defaultValue="https://council.company.com"
                     className="w-full bg-transparent border-0 border-b border-[#D9D1C7] focus:border-primary px-0 py-3 font-body-lg text-body-lg text-on-surface transition-colors outline-none"
                     style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
                   />
@@ -69,7 +69,7 @@ export default function OrganizerSettingsPage() {
                   <label className="block font-label-md text-label-md text-on-surface-variant mb-2 uppercase tracking-widest">Bio</label>
                   <input
                     type="text"
-                    defaultValue="The official student events body of our university."
+                    defaultValue="The official user events body of our organization."
                     className="w-full bg-transparent border-0 border-b border-[#D9D1C7] focus:border-primary px-0 py-3 font-body-lg text-body-lg text-on-surface transition-colors outline-none"
                     style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
                   />

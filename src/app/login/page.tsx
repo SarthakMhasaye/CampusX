@@ -30,23 +30,23 @@ export default function LoginPage() {
       localStorage.setItem("user-email", email);
       router.push("/analytics");
     } else {
-      localStorage.setItem("user-role", "student");
+      localStorage.setItem("user-role", "user");
       localStorage.setItem("user-email", email);
       router.push("/");
     }
   };
 
   return (
-    <div className="bg-background text-on-background min-h-screen flex items-center justify-center relative overflow-hidden">
+    <div className="bg-background text-on-background min-h-screen flex flex-col relative overflow-hidden">
       {/* Nav */}
-      <nav className="fixed top-0 left-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-outline-variant/30">
+      <nav className="relative w-full z-40 bg-background/80 backdrop-blur-md border-b border-outline-variant/30 flex-none">
         <div className="max-w-[1280px] mx-auto px-[20px] md:px-[64px] h-20 flex items-center justify-between">
           <Link
             href="/"
             className="font-headline-md text-primary tracking-tighter hover:opacity-80 transition-opacity"
             style={{ fontFamily: "Playfair Display, serif" }}
           >
-            CampusX
+            QYU
           </Link>
           <div className="hidden md:flex items-center gap-8">
             <Link
@@ -78,11 +78,12 @@ export default function LoginPage() {
       />
 
       {/* Form Container */}
-      <motion.div
-        className="w-full max-w-[500px] px-[20px] md:px-0 z-10 relative mt-16"
-        initial={{ opacity: 0, y: 24 }}
+      <div className="flex-1 w-full flex items-center justify-center relative z-[60] px-[20px] py-10">
+        <motion.div
+          className="w-full max-w-[500px] md:px-0"
+        initial={{ opacity: 0, y: "100vh" }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: "easeOut" }}
+        transition={{ duration: 0.8, type: "spring", bounce: 0.2 }}
       >
         {/* Brand / Header */}
         <div className="text-center mb-8">
@@ -91,7 +92,7 @@ export default function LoginPage() {
             className="inline-block font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-primary tracking-tighter mb-4 hover:opacity-80 transition-opacity"
             style={{ fontFamily: "Playfair Display, serif" }}
           >
-            CampusX
+            QYU
           </Link>
           <h2
             className="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-on-surface mb-2"
@@ -130,7 +131,7 @@ export default function LoginPage() {
                   className="w-full bg-transparent border-0 border-b border-[#D9D1C7] focus:border-primary focus:ring-0 px-0 py-3 font-body-lg text-body-lg text-on-surface placeholder-on-surface-variant/50 transition-colors duration-300 outline-none"
                   id="email"
                   type="email"
-                  placeholder="you@university.edu"
+                  placeholder="you@company.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -187,8 +188,8 @@ export default function LoginPage() {
             {/* Demo logins guide */}
             <div className="bg-surface-container rounded-lg p-3 text-xs text-on-surface-variant space-y-1">
               <p className="font-semibold text-on-surface">💡 Demo Credentials:</p>
-              <p>• Student: <span className="font-mono text-primary select-all cursor-pointer" onClick={() => setEmail("alex@university.edu")}>alex@university.edu</span></p>
-              <p>• Organizer: <span className="font-mono text-primary select-all cursor-pointer" onClick={() => setEmail("council@university.edu")}>council@university.edu</span></p>
+              <p>• user: <span className="font-mono text-primary select-all cursor-pointer" onClick={() => setEmail("alex@company.com")}>alex@company.com</span></p>
+              <p>• Organizer: <span className="font-mono text-primary select-all cursor-pointer" onClick={() => setEmail("council@company.com")}>council@company.com</span></p>
             </div>
 
             {/* Submit */}
@@ -217,7 +218,8 @@ export default function LoginPage() {
             </p>
           </div>
         </div>
-      </motion.div>
+        </motion.div>
+      </div>
     </div>
   );
 }

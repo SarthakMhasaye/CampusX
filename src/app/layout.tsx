@@ -3,9 +3,9 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 
 export const metadata: Metadata = {
-  title: "CampusX – The Editorial College Experience",
+  title: "QYU – The Editorial premium Experience",
   description:
-    "Discover and book immersive college events, masterclasses, and ateliers. CampusX is where culture meets campus.",
+    "Discover and book immersive premium events, masterclasses, and ateliers. QYU is where culture meets venue.",
 };
 
 export default function RootLayout({

@@ -6,13 +6,14 @@ import StatsBar from "@/components/StatsBar";
 import CategoryGrid from "@/components/CategoryGrid";
 import MarqueeTicker from "@/components/MarqueeTicker";
 import CTABanner from "@/components/CTABanner";
+import ScrollReveal from "@/components/ScrollReveal";
 import { upcomingAteliers, featuredMasterclasses } from "@/lib/data";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "CampusX | Home – Immersive College Events",
+  title: "QYU | Home – Immersive premium Events",
   description:
-    "Discover upcoming ateliers, masterclasses, and cinematic events on campus. CampusX is your editorial gateway to the college experience.",
+    "Discover upcoming ateliers, masterclasses, and cinematic events on venue. QYU is your editorial gateway to the premium experience.",
 };
 
 export default function HomePage() {
@@ -25,31 +26,41 @@ export default function HomePage() {
       <MarqueeTicker />
 
       {/* Stats Social Proof */}
-      <StatsBar />
+      <ScrollReveal>
+        <StatsBar />
+      </ScrollReveal>
 
       {/* Upcoming Ateliers */}
-      <section className="pt-16 md:pt-24 pb-8 relative bg-background" id="events-section">
-        <EventCarousel
-          title="Upcoming Ateliers"
-          events={upcomingAteliers}
-          id="upcoming-ateliers"
-        />
-      </section>
+      <ScrollReveal delay={0.1}>
+        <section className="pt-16 md:pt-24 pb-8 relative bg-background" id="events-section">
+          <EventCarousel
+            title="Upcoming Ateliers"
+            events={upcomingAteliers}
+            id="upcoming-ateliers"
+          />
+        </section>
+      </ScrollReveal>
 
       {/* Explore Categories */}
-      <CategoryGrid />
+      <ScrollReveal>
+        <CategoryGrid />
+      </ScrollReveal>
 
       {/* Featured Masterclasses */}
-      <section className="pt-8 pb-16 md:pb-24 relative bg-background">
-        <EventCarousel
-          title="Featured Masterclasses"
-          events={featuredMasterclasses}
-          id="featured-masterclasses"
-        />
-      </section>
+      <ScrollReveal delay={0.1}>
+        <section className="pt-8 pb-16 md:pb-24 relative bg-background">
+          <EventCarousel
+            title="Featured Masterclasses"
+            events={featuredMasterclasses}
+            id="featured-masterclasses"
+          />
+        </section>
+      </ScrollReveal>
 
       {/* CTA Banner */}
-      <CTABanner />
+      <ScrollReveal>
+        <CTABanner />
+      </ScrollReveal>
 
       <Footer />
     </>

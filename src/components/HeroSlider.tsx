@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
@@ -12,6 +12,8 @@ export default function HeroSlider() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [slides, setSlides] = useState(heroSlides);
   const pathname = usePathname();
+
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const loadCustom = () => {
@@ -49,7 +51,11 @@ export default function HeroSlider() {
 
   return (
     <>
-      <main className="relative w-full h-screen overflow-hidden min-h-screen" id="hero-slider">
+      <main 
+        ref={containerRef}
+        className="relative w-full h-screen overflow-hidden min-h-screen" 
+        id="hero-slider"
+      >
         {/* Base background */}
         <div className="absolute inset-0 z-0 bg-background" />
 
@@ -119,10 +125,11 @@ export default function HeroSlider() {
                 >
                   <button
                     onClick={() => setIsModalOpen(true)}
-                    className="btn-shimmer text-white px-8 py-4 rounded-xl font-label-md text-label-md transition-all flex items-center justify-center text-center shadow-lg shadow-orange-500/20 active:scale-95 cursor-pointer border-0 outline-none"
+                    className="flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-[#FF6A1A] to-[#FC8A40] text-white rounded-2xl font-label-md text-label-md font-bold transition-all shadow-[0_0_20px_rgba(255,106,26,0.4)] hover:shadow-[0_0_30px_rgba(255,106,26,0.6)] hover:-translate-y-1 active:scale-95 cursor-pointer text-center w-fit"
                     style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
                   >
-                    Get Tickets
+                    <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>confirmation_number</span>
+                    <span className="relative z-10 font-bold tracking-wide">Get Tickets</span>
                   </button>
                 </motion.div>
               </div>
@@ -131,13 +138,13 @@ export default function HeroSlider() {
               <div className="w-full lg:w-2/5 relative flex flex-col items-end gap-6 z-30">
                 {/* Feature card */}
                 <motion.div
-                  className="glass-card rounded-xl p-5 flex items-center gap-4 float-anim-delay lg:mr-12 w-full max-w-sm cursor-pointer hover:scale-105 transition-transform"
+                  className="glass-card rounded-xl p-5 flex items-center gap-4 float-anim-delay lg:mr-12 w-full max-w-sm hover:scale-105 transition-transform cursor-pointer"
                   onClick={() => setIsModalOpen(true)}
                   initial={{ x: 15, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: 0.3, duration: 0.5, ease: "easeOut" }}
                 >
-                  <div className="w-12 h-12 rounded-full bg-[#FF6A1A] flex items-center justify-center text-white flex-shrink-0">
+                  <div className="w-12 h-12 rounded-full bg-[#FF6A1A] flex items-center justify-center text-white flex-shrink-0 group-hover:shadow-[0_0_15px_#FF6A1A] transition-shadow">
                     <span className="material-symbols-outlined">{slide.feature.icon}</span>
                   </div>
                   <div>

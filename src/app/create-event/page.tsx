@@ -59,7 +59,7 @@ export default function CreateEventPage() {
               Create New Event
             </h1>
             <p className="font-body-lg text-body-lg text-on-surface-variant max-w-xl" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-              Fill in the details below to publish your event to the CampusX community.
+              Fill in the details below to publish your event to the QYU community.
             </p>
           </motion.div>
 

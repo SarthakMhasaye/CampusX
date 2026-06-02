@@ -46,7 +46,7 @@ export default function EventModal({ isOpen, onClose, eventId }: EventModalProps
             capacity: "TBA",
             price: "TBA",
             about: customEvt.description || "A newly created event.",
-            organizer: { name: "CampusX Organizer", role: "Event Curator", image: customEvt.image },
+            organizer: { name: "QYU Organizer", role: "Event Curator", image: customEvt.image },
             schedule: [],
             speakers: [],
             gallery: [customEvt.image],
@@ -61,7 +61,7 @@ export default function EventModal({ isOpen, onClose, eventId }: EventModalProps
   // Sync local reviews when event changes
   useEffect(() => {
     if (event) {
-      const savedReviewsStr = localStorage.getItem(`campusx-reviews-${event.id || eventId}`);
+      const savedReviewsStr = localStorage.getItem(`QYU-reviews-${event.id || eventId}`);
       let savedReviews = [];
       if (savedReviewsStr) {
          try { savedReviews = JSON.parse(savedReviewsStr); } catch {}
@@ -86,7 +86,7 @@ export default function EventModal({ isOpen, onClose, eventId }: EventModalProps
   const hasTicket = useMemo(() => {
     if (!event) return false;
     if (typeof window === "undefined") return false;
-    const bookedLocally = localStorage.getItem(`campusx-booked-${event.id || eventId}`);
+    const bookedLocally = localStorage.getItem(`QYU-booked-${event.id || eventId}`);
     if (bookedLocally) return true;
     return myTickets.some(t => t.event === event.title);
   }, [event, eventId]);
@@ -106,7 +106,7 @@ export default function EventModal({ isOpen, onClose, eventId }: EventModalProps
     };
     const updatedReviews = [newReview, ...localReviews];
     setLocalReviews(updatedReviews);
-    localStorage.setItem(`campusx-reviews-${event?.id || eventId}`, JSON.stringify(updatedReviews));
+    localStorage.setItem(`QYU-reviews-${event?.id || eventId}`, JSON.stringify(updatedReviews));
     setIsWritingReview(false);
     setReviewText("");
   };
@@ -115,7 +115,7 @@ export default function EventModal({ isOpen, onClose, eventId }: EventModalProps
   useEffect(() => {
     if (!isOpen || !event) return;
     
-    const saved = localStorage.getItem("campusx-bookmarks");
+    const saved = localStorage.getItem("QYU-bookmarks");
     let currentBookmarks: string[] = ["1", "2", "3", "5", "6"]; // default bookmarked event IDs
     if (saved !== null) {
       try {
@@ -124,7 +124,7 @@ export default function EventModal({ isOpen, onClose, eventId }: EventModalProps
         currentBookmarks = ["1", "2", "3", "5", "6"];
       }
     } else {
-      localStorage.setItem("campusx-bookmarks", JSON.stringify(currentBookmarks));
+      localStorage.setItem("QYU-bookmarks", JSON.stringify(currentBookmarks));
     }
     
     const targetId = event?.id || eventId || "neon-nights";
@@ -133,7 +133,7 @@ export default function EventModal({ isOpen, onClose, eventId }: EventModalProps
 
   const handleLikeToggle = () => {
     const targetId = event?.id || eventId || "neon-nights";
-    const saved = localStorage.getItem("campusx-bookmarks");
+    const saved = localStorage.getItem("QYU-bookmarks");
     let currentBookmarks: string[] = ["1", "2", "3", "5", "6"];
     if (saved !== null) {
       try {
@@ -152,7 +152,7 @@ export default function EventModal({ isOpen, onClose, eventId }: EventModalProps
       setIsBookmarked(true);
     }
     
-    localStorage.setItem("campusx-bookmarks", JSON.stringify(updated));
+    localStorage.setItem("QYU-bookmarks", JSON.stringify(updated));
     // Dispatch local custom event so that pages like Bookmarks update instantly
     window.dispatchEvent(new Event("bookmarks-changed"));
   };
@@ -167,7 +167,7 @@ export default function EventModal({ isOpen, onClose, eventId }: EventModalProps
       if (navigator.share) {
         await navigator.share({
           title: event.title,
-          text: `Check out ${event.title} on CampusX!`,
+          text: `Check out ${event.title} on QYU!`,
           url: window.location.href,
         });
       } else {
@@ -198,8 +198,7 @@ export default function EventModal({ isOpen, onClose, eventId }: EventModalProps
 
           {/* Modal canvas */}
           <motion.div
-            className="relative w-full max-w-screen-xl mx-auto z-10 glass-panel cinematic-shadow rounded-[24px] overflow-hidden flex flex-col max-h-[calc(100vh-64px)] lg:max-h-[85vh]"
-            style={{ background: "rgba(252,249,248,0.85)" }}
+            className="relative w-full max-w-screen-xl mx-auto z-10 glass-panel cinematic-shadow rounded-[32px] overflow-hidden flex flex-col max-h-[calc(100vh-64px)] lg:max-h-[85vh]"
             initial={{ scale: 0.96, y: 24, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
             exit={{ scale: 0.96, y: 24, opacity: 0 }}
@@ -217,7 +216,7 @@ export default function EventModal({ isOpen, onClose, eventId }: EventModalProps
             <div className="overflow-y-auto flex-1 scroll-smooth" id="modal-scroll-container">
 
               {/* ── Cinematic Hero (Split Optimized Panel) ── */}
-              <div className="relative w-full flex flex-col lg:flex-row overflow-hidden border-b border-outline-variant shrink-0" style={{ background: "rgba(252,249,248,0.95)" }}>
+              <div className="relative w-full flex flex-col lg:flex-row overflow-hidden border-b border-outline-variant/30 shrink-0">
                 {/* Left Side: Title & Meta Info */}
                 <div className="w-full lg:w-[55%] p-8 lg:p-12 flex flex-col justify-center relative z-20">
                   <div className="flex flex-col gap-6">
@@ -270,7 +269,7 @@ export default function EventModal({ isOpen, onClose, eventId }: EventModalProps
                       <Link
                         href={`/booking/select?eventId=${event?.id || eventId || "neon-nights"}`}
                         onClick={onClose}
-                        className="flex-1 flex items-center justify-center gap-2 px-6 py-3.5 bg-[#FF6A1A] hover:bg-[#FF6A1A]/90 text-white rounded-xl font-label-md text-label-md font-bold transition-all shadow-lg shadow-orange-500/20 active:scale-95 cursor-pointer text-center"
+                        className="flex-1 flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-[#FF6A1A] to-[#FC8A40] text-white rounded-2xl font-label-md text-label-md font-bold transition-all shadow-[0_0_20px_rgba(255,106,26,0.4)] hover:shadow-[0_0_30px_rgba(255,106,26,0.6)] hover:-translate-y-1 active:scale-95 cursor-pointer text-center"
                       >
                         <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>confirmation_number</span>
                         Book Ticket
@@ -299,10 +298,10 @@ export default function EventModal({ isOpen, onClose, eventId }: EventModalProps
               </div>
 
               {/* ── Content body ── */}
-              <div className="relative z-30 bg-background/95 w-full">
+              <div className="relative z-30 w-full">
 
                 {/* Sticky tab nav */}
-                <div className="sticky top-0 z-40 bg-surface/90 backdrop-blur-xl border-b border-outline-variant px-10 pt-4">
+                <div className="sticky top-0 z-40 bg-surface/30 backdrop-blur-xl border-b border-outline-variant/30 px-10 pt-4">
                   <nav className="flex gap-10 overflow-x-auto hide-scrollbar">
                     {TABS.map((tab) => (
                       <button
@@ -335,7 +334,7 @@ export default function EventModal({ isOpen, onClose, eventId }: EventModalProps
                       </section>
                       <section className="flex flex-col gap-4">
                         <div className="flex flex-wrap gap-2">
-                          {[event.category, "Interdisciplinary", "Campus Life"].map((t) => (
+                          {[event.category, "Interdisciplinary", "venue Life"].map((t) => (
                             <span key={t} className="px-4 py-2 rounded-full bg-surface-container-high border border-outline-variant font-label-md text-label-md text-on-surface">{t}</span>
                           ))}
                         </div>
@@ -409,11 +408,6 @@ export default function EventModal({ isOpen, onClose, eventId }: EventModalProps
                           <button onClick={() => setIsWritingReview(true)} className="px-4 py-2 bg-[#FF6A1A] hover:bg-[#FF6A1A]/90 text-white rounded-xl font-label-md text-sm transition-all shadow-md active:scale-95">
                             Write a Review
                           </button>
-                        )}
-                        {!isWritingReview && !canWriteReview && (
-                          <p className="text-on-surface-variant font-body-md italic text-sm">
-                            {!isEventOver ? "Reviews will be available after the event." : "You must attend to review."}
-                          </p>
                         )}
                       </div>
 

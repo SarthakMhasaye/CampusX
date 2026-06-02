@@ -41,7 +41,7 @@ export default function ManageEventsPage() {
     if (!selectedEventId) return;
     
     // Compute real tickets sold from local storage
-    const existingStr = localStorage.getItem("campusx-booked-tickets");
+    const existingStr = localStorage.getItem("QYU-booked-tickets");
     let actualSold = 0;
     if (existingStr) {
       try {
@@ -81,7 +81,7 @@ export default function ManageEventsPage() {
 
   const handleExportCSV = () => {
     if (!selectedEventId) return;
-    const existingStr = localStorage.getItem("campusx-booked-tickets");
+    const existingStr = localStorage.getItem("QYU-booked-tickets");
     if (!existingStr) {
       alert("No attendees found for this event.");
       return;
@@ -117,7 +117,7 @@ export default function ManageEventsPage() {
   const getEventStats = (eventId: string) => {
     let sold = 0;
     let rev = 0;
-    const existingStr = localStorage.getItem("campusx-booked-tickets");
+    const existingStr = localStorage.getItem("QYU-booked-tickets");
     if (existingStr) {
       try {
         const allTickets = JSON.parse(existingStr);
@@ -176,7 +176,7 @@ export default function ManageEventsPage() {
             
             {/* Custom Events */}
             {customEvents.map((evt: any) => {
-              const savedReviewsStr = localStorage.getItem(`campusx-reviews-${evt.id}`);
+              const savedReviewsStr = localStorage.getItem(`QYU-reviews-${evt.id}`);
               let reviews = [];
               if (savedReviewsStr) {
                 try { reviews = JSON.parse(savedReviewsStr); } catch {}

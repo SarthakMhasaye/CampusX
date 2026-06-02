@@ -20,7 +20,7 @@ function AttendeeDetailsContent() {
             <span className="material-symbols-outlined">arrow_back</span>
             <span className="font-label-md text-label-md">Back</span>
           </Link>
-          <Link href="/" className="font-headline-lg text-headline-lg text-primary tracking-tight" style={{ fontFamily: "Playfair Display, serif" }}>CampusX</Link>
+          <Link href="/" className="font-headline-lg text-headline-lg text-primary tracking-tight" style={{ fontFamily: "Playfair Display, serif" }}>QYU</Link>
           <div className="w-[88px]" />
         </header>
 
@@ -73,8 +73,8 @@ function AttendeeDetailsContent() {
                   <div className="space-y-6">
                     {[
                       { label: "Full Name", type: "text", placeholder: "Your full name" },
-                      { label: "Student ID", type: "text", placeholder: "e.g. STU-2024-001" },
-                      { label: "Email Address", type: "email", placeholder: "you@university.edu" },
+                      { label: "user ID", type: "text", placeholder: "e.g. STU-2024-001" },
+                      { label: "Email Address", type: "email", placeholder: "you@company.com" },
                       { label: "Phone Number", type: "tel", placeholder: "+1 (555) 000-0000" },
                     ].map((field) => (
                       <div key={field.label}>

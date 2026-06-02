@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { ContainerScroll } from "@/components/ui/container-scroll-animation";
 
 // FAQ Items Data
 const faqs = [
@@ -121,7 +123,7 @@ export default function HelpCenterPage() {
               className="font-body-lg text-body-lg text-on-surface-variant mb-10"
               style={{ fontFamily: "Hanken Grotesk, sans-serif" }}
             >
-              Search our extensive knowledge base or explore curated editorial guides for navigating the CampusX experience.
+              Search our extensive knowledge base or explore curated editorial guides for navigating the QYU experience.
             </motion.p>
             <motion.div 
               initial={{ opacity: 0, scale: 0.95 }}
@@ -141,48 +143,55 @@ export default function HelpCenterPage() {
             </motion.div>
           </header>
 
-          {/* Bento Grid Categories */}
-          <section className="mb-24">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-              <AnimatePresence mode="popLayout">
-                {filteredCategories.length > 0 ? (
-                  filteredCategories.map((cat, idx) => (
-                    <motion.div
-                      key={cat.id}
-                      initial={{ opacity: 0, y: 30 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, scale: 0.95 }}
-                      transition={{ duration: 0.5, delay: idx * 0.1 }}
-                      className={`${cat.span} bg-surface-container-lowest p-8 md:p-10 border border-outline-variant/50 rounded-xl group hover:bg-surface-container transition-all duration-300 relative overflow-hidden flex flex-col justify-between`}
-                    >
-                      <div className="absolute inset-0 bg-gradient-to-br from-transparent to-surface-container-low opacity-40 pointer-events-none" />
-                      <div className="relative z-10 flex flex-col h-full justify-between">
+          {/* Bento Grid Categories (Container Scroll) */}
+          <section className="mb-24 -mt-10">
+            <ContainerScroll
+              titleComponent={
+                <motion.h2 className="font-headline-lg text-[40px] md:text-[56px] text-on-surface mb-8 leading-tight" style={{ fontFamily: "Playfair Display, serif" }}>
+                  Explore our <br />
+                  <span className="text-[#FF6A1A] font-bold mt-1">Knowledge Base</span>
+                </motion.h2>
+              }
+            >
+              <div className="w-full h-full relative p-4 md:p-8 bg-gradient-to-br from-[#EBE5DB] via-[#F4EFEA] to-[#FFE8D6] overflow-hidden rounded-[24px]">
+                {/* Background glow for the grid */}
+                <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-white/40 blur-[80px] rounded-full pointer-events-none" />
+                <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#FF6A1A]/10 blur-[80px] rounded-full pointer-events-none" />
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10 h-full overflow-y-auto hide-scrollbar pb-10">
+                  {filteredCategories.length > 0 ? (
+                    filteredCategories.map((cat, i) => (
+                      <Link 
+                        href="#"
+                        key={cat.id} 
+                        className={`block relative overflow-hidden rounded-[24px] p-6 flex flex-col justify-between bg-gradient-to-br from-white/60 to-white/20 backdrop-blur-xl border border-white/60 shadow-[0_8px_30px_rgba(0,0,0,0.04)] transition-transform hover:-translate-y-1 hover:shadow-[0_15px_40px_rgba(255,106,26,0.1)] cursor-pointer`}
+                      >
+                        {/* Inner Rim Light */}
+                        <div className="absolute inset-0 shadow-[inset_0_2px_4px_rgba(255,255,255,0.9)] rounded-[24px] pointer-events-none" />
+                        
                         <div>
-                          <span className={`material-symbols-outlined text-[44px] ${cat.color} mb-6 block`}>{cat.icon}</span>
-                          <h2 className="font-headline-md text-headline-md text-on-surface mb-3" style={{ fontFamily: "Playfair Display, serif" }}>{cat.title}</h2>
-                          <p className="font-body-md text-body-md text-on-surface-variant mb-6" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>{cat.description}</p>
+                          <div className="flex justify-between items-start mb-6">
+                            <div className="w-12 h-12 bg-white/80 rounded-2xl flex items-center justify-center shadow-sm border border-white">
+                              <span className={`material-symbols-outlined text-[#FF6A1A]`}>{cat.icon}</span>
+                            </div>
+                            <span className="material-symbols-outlined text-black/20 text-sm">arrow_forward</span>
+                          </div>
+                          <h3 className="font-bold text-xl text-on-surface mb-2" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>{cat.title}</h3>
+                          <p className="text-on-surface-variant/80 text-sm leading-relaxed mb-6 font-medium" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
+                            {cat.description}
+                          </p>
                         </div>
-                        {cat.id === "getting-started" && (
-                          <span className="font-label-md text-label-md text-primary flex items-center gap-2 group-hover:gap-4 transition-all cursor-pointer" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>
-                            Explore Guide <span className="material-symbols-outlined text-sm">arrow_forward</span>
-                          </span>
-                        )}
-                      </div>
-                    </motion.div>
-                  ))
-                ) : (
-                  <motion.div 
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="col-span-12 text-center py-12"
-                  >
-                    <span className="material-symbols-outlined text-[64px] text-on-surface-variant/40 mb-4">search_off</span>
-                    <h3 className="font-headline-md text-headline-md text-on-surface mb-2" style={{ fontFamily: "Playfair Display, serif" }}>No matching help topics found</h3>
-                    <p className="font-body-md text-body-md text-on-surface-variant" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>Try searching for standard terms like &quot;getting started&quot;, &quot;tickets&quot;, or &quot;policies&quot;.</p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+                      </Link>
+                    ))
+                  ) : (
+                    <div className="col-span-full text-center py-12">
+                      <span className="material-symbols-outlined text-[64px] text-on-surface-variant/40 mb-4">search_off</span>
+                      <h3 className="font-headline-md text-headline-md text-on-surface mb-2">No matching help topics found</h3>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </ContainerScroll>
           </section>
 
           {/* FAQ Section */}

@@ -50,7 +50,7 @@ function BookingSelectContent() {
             <span className="material-symbols-outlined">arrow_back</span>
             <span className="font-label-md text-label-md" style={{ fontFamily: "Hanken Grotesk, sans-serif" }}>Back to Details</span>
           </Link>
-          <Link href="/" className="font-headline-lg text-headline-lg text-primary tracking-tight" style={{ fontFamily: "Playfair Display, serif" }}>CampusX</Link>
+          <Link href="/" className="font-headline-lg text-headline-lg text-primary tracking-tight" style={{ fontFamily: "Playfair Display, serif" }}>QYU</Link>
           <div className="w-[88px]" />
         </header>
 

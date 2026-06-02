@@ -43,10 +43,10 @@ function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: str
 }
 
 const stats = [
-  { icon: "groups", value: 12450, suffix: "+", label: "Attendees This Semester" },
+  { icon: "groups", value: 12450, suffix: "+", label: "Attendees This Year" },
   { icon: "event", value: 84, suffix: "", label: "Events Hosted" },
   { icon: "star", value: 4.9, suffix: "/5", label: "Average Rating" },
-  { icon: "school", value: 32, suffix: "+", label: "Campus Chapters" },
+  { icon: "public", value: 32, suffix: "+", label: "Global Partners" },
 ];
 
 export default function StatsBar() {
@@ -66,7 +66,7 @@ export default function StatsBar() {
           {stats.map((stat, i) => (
             <motion.div
               key={stat.label}
-              className="relative flex flex-col items-center text-center group"
+              className="relative flex flex-col items-center text-center group glass-card p-8 rounded-[32px] hover:-translate-y-2 transition-transform duration-500"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

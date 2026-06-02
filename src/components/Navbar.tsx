@@ -32,7 +32,7 @@ export default function Navbar() {
   };
 
   // Nav Items based on Role
-  const studentItems = [
+  const userItems = [
     { label: "Home", href: "/" },
     { label: "Events", href: "/#events-section" },
     { label: "My Tickets", href: "/tickets" },
@@ -56,8 +56,8 @@ export default function Navbar() {
     { label: "About", href: "/about" },
   ];
 
-  const navItems = role === "student" 
-    ? studentItems 
+  const navItems = role === "user" 
+    ? userItems 
     : role === "organizer" 
     ? organizerItems 
     : defaultItems;
@@ -65,7 +65,7 @@ export default function Navbar() {
   const isHome = pathname === "/";
   const navBgClass = isHome && !scrolled 
     ? "bg-transparent" 
-    : "bg-background/95 backdrop-blur-xl border-b border-outline-variant shadow-sm";
+    : "glass-panel";
   const textColorClass = isHome && !scrolled ? "text-white" : "text-on-surface";
   const iconColorClass = isHome && !scrolled ? "text-white" : "text-on-surface";
   const hoverClass = isHome && !scrolled ? "hover:text-primary-container" : "hover:text-primary";
@@ -85,7 +85,7 @@ export default function Navbar() {
             className={`font-headline-md text-headline-md font-bold tracking-tight ${textColorClass} hover:opacity-80 transition-opacity`}
             style={{ fontFamily: "Playfair Display, serif" }}
           >
-            CampusX
+            QYU
           </Link>
           {role && (
             <motion.span 
@@ -141,7 +141,7 @@ export default function Navbar() {
                 <span className="absolute top-0.5 right-0.5 w-2 h-2 bg-[#FF6A1A] rounded-full ring-1 ring-background" />
               </Link>
               <Link
-                href={role === "organizer" ? "/settings/organizer" : "/settings/student"}
+                href={role === "organizer" ? "/settings/organizer" : "/settings/user"}
                 className={`${iconColorClass} ${hoverClass} flex items-center justify-center transition-colors hover:scale-110 active:scale-95`}
                 title="Profile Settings"
               >

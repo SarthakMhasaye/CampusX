@@ -27,14 +27,14 @@ const categories = [
   {
     icon: "school",
     title: "Masterclasses",
-    desc: "Intensive workshops led by industry pioneers and professors.",
+    desc: "Intensive workshops led by industry pioneers and Experts.",
     color: "#9b4500",
     bg: "https://picsum.photos/seed/catMaster/800/600",
   },
   {
     icon: "groups",
     title: "Networking",
-    desc: "Connect with like-minded students and industry professionals.",
+    desc: "Connect with like-minded users and industry professionals.",
     color: "#FF6A1A",
     bg: "https://picsum.photos/seed/catNetwork/800/600",
   },
